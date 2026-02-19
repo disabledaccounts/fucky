@@ -1,0 +1,23 @@
+profile:
+  email: "you@example.com"
+  username: "your_username"
+
+runtime:
+  headless: false
+  timeout_seconds: 30
+  min_delay_seconds: 2
+  max_delay_seconds: 5
+  dry_run: true
+
+sites:
+  - id: demo_site
+    url: "https://example.com/cs2-giveaway"
+    enabled: true
+    allowed_by_tos: false
+    selectors:
+      email: "input[type='email'], input[name*='mail' i]"
+      username: "input[name*='user' i], input[id*='user' i]"
+      submit: "button[type='submit'], input[type='submit']"
+    success_indicators:
+      - "text=Thanks"
+      - ".success-message"
